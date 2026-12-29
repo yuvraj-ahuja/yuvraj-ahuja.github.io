@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yuvraj Ahuja</title>
+<meta name="description" content="Yuvraj Ahuja, software engineer. Backend systems, applied AI, and a habit of shrinking cloud bills.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Young+Serif&display=swap">
+<style>
+:root{
+  color-scheme:dark;
+  --page:#0f172a;--wall:#16213a;--ink:#e2e8f0;--text:#a3b1c6;--soft:#94a3b8;--line:#2b3a52;
+  --accent:#5eead4;--chip:#2dd4bf1a;--band:#12303f;--onband:#e2e8f0;
+  --desk:#26354d;--desk2:#1a263a;--frame:#3a4a63;
+  --sky1:#0b1228;--sky2:#2b55b5;--hill1:#23407c;--hill2:#1a2d57;--water:#173358;
+  --lamp:#d9f7f1;--glow:.3;--case:#64748b;--case2:#94a3b8;
+  --head:'Young Serif',Georgia,serif;
+}
+/* lamp switched off: the room dims and night falls outside */
+:root[data-lamp=off]{--page:#0a0f1d;--wall:#0d1426;--line:#1f2a3d;--band:#0d212d;--desk:#182235;--desk2:#111929;--frame:#263349;--sky1:#050917;--sky2:#16264f;--hill1:#142347;--hill2:#0e1932;--water:#0c1c35;--lamp:#aebccc;--glow:0}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:51px}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.55 'Instrument Sans',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}
+ul,ol{list-style:none}
+p,.steps li,.tools dd{color:var(--text)}
+.steps b,.role{color:var(--ink)}
+h1,h2,h3{font-family:var(--head);line-height:1.12;letter-spacing:-.01em;font-variant-numeric:lining-nums;text-wrap:balance}
+h1{font-size:clamp(28px,3.1vw,40px);font-weight:400}
+h2{font-size:clamp(24px,2.6vw,34px);font-weight:400}
+h3{font-size:clamp(18px,1.6vw,21px);font-weight:400}
+a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:4px;border-radius:4px}
+.wrap{max-width:1240px;margin:auto}
+.band{padding:clamp(40px,5vw,68px) max(5vw,16px)}
+
+#jump{order:1;background:none;border:1px solid var(--line);border-radius:8px;color:var(--soft);font:600 14px 'Instrument Sans',system-ui,sans-serif;padding:0 12px;min-height:36px;margin-left:8px;cursor:pointer;white-space:nowrap}
+#jump:hover{color:var(--ink);border-color:var(--soft)}
+kbd{font:inherit;font-weight:500;opacity:.75;margin-left:8px}
+.role,.foot{display:none}
+dialog{width:min(520px,calc(100vw - 32px));margin:12vh auto auto;padding:0;border:1px solid var(--line);border-radius:14px;background:var(--wall);color:var(--ink);overflow:hidden}
+dialog::backdrop{background:#070b16cc}
+dialog input{width:100%;border:0;border-bottom:1px solid var(--line);background:none;color:inherit;font:16px 'Instrument Sans',system-ui,sans-serif;padding:17px 20px;outline:0}
+dialog input:focus-visible{outline:0}
+dialog input::placeholder{color:var(--soft)}
+#hits{max-height:52vh;overflow-y:auto;padding:8px}
+#hits button{display:block;width:100%;text-align:left;background:none;border:0;border-radius:8px;color:inherit;font:600 15px/1.35 'Instrument Sans',system-ui,sans-serif;padding:11px 12px;cursor:pointer}
+#hits button span{display:block;color:var(--soft);font-weight:400;font-size:14px}
+#hits button[aria-selected=true]{background:var(--band);color:var(--onband)}#hits button[aria-selected=true] span{color:inherit}
+#hits p{padding:14px 12px;color:var(--soft)}
+
+/* hero */
+.hero{--w:min(52vw,600px);background:linear-gradient(to top,var(--desk2) calc(var(--w)*.055),var(--desk) 0 calc(var(--w)*.167),var(--wall) 0);padding:0 max(5vw,16px);overflow:clip}
+.top{position:sticky;top:0;z-index:5;background:var(--page);padding:0 max(5vw,16px)}
+nav{display:flex;align-items:center;gap:4px}
+nav a{min-height:52px;display:inline-flex;align-items:center;text-decoration:none;font-size:15px;font-weight:600;padding:3px 13px 0;border-bottom:3px solid transparent;color:var(--soft);white-space:nowrap}
+nav a:hover{color:var(--ink)}
+nav a[aria-current]{color:var(--ink);border-color:var(--accent)}
+nav .name,nav .name[aria-current]{font-family:var(--head);font-weight:400;font-size:18px;color:var(--ink);margin-right:auto;padding-left:0;border-color:transparent}
+nav a:focus-visible{outline-offset:-4px}
+.btn{background:var(--accent);color:var(--page);border:0;border-radius:8px;padding:8px 18px;min-height:44px;font:600 16px 'Instrument Sans',system-ui,sans-serif;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--ink)}
+.stage{padding-top:36px;display:grid;grid-template-columns:minmax(0,1fr) var(--w);gap:20px;align-items:end}
+.intro{position:relative;z-index:1;align-self:center;padding-bottom:calc(var(--w)*.2)}
+.intro p{margin:20px 0 26px;max-width:34em;font-size:16px}
+.scene{display:block;width:100%;height:auto;overflow:visible}
+#lamp{cursor:pointer}
+.scene a{cursor:pointer;outline-offset:2px}
+.scene a>use{transition:transform .25s ease}
+.scene a:hover>use,.scene a:focus-visible>use{transform:translateY(-12px)}
+.scene a:hover text{text-decoration:underline}
+.scene text{font:600 25px 'Instrument Sans',system-ui,sans-serif;fill:#e2e8f0;text-anchor:middle}
+
+section:focus,.hero:focus{outline:0}
+#shine{display:none}
+@media(hover:hover) and (min-width:1000px){#shine{display:block;position:fixed;left:-600px;top:-600px;width:1200px;height:1200px;z-index:4;pointer-events:none;background:radial-gradient(closest-side,#1d4ed826,transparent 80%);transform:translate(-1200px,-1200px);will-change:transform}}
+
+/* wide screens: menu becomes a side panel */
+@media(min-width:1000px){
+  html{scroll-padding-top:0}
+  body{padding-left:270px}
+  .top{position:fixed;inset:0 auto 0 0;width:270px;padding:36px 28px 28px;border-right:1px solid var(--line);overflow-y:auto}
+  nav{flex-direction:column;align-items:stretch;gap:0;min-height:100%}
+  nav .name,nav .name[aria-current]{font-size:27px;line-height:1.1;margin:0;padding:0;min-height:0;border:0}
+  .role{display:block;font-weight:600;margin:8px 0 30px}
+  .role span{display:block;color:var(--soft);font-weight:400;font-size:15px;margin-top:10px}
+  nav a:not(.name){min-height:44px;padding:0;border:0;gap:14px}
+  nav>a:not(.name)::before{content:"";width:26px;height:2px;background:var(--line);transition:width .2s,background .2s}
+  nav>a:not(.name):hover::before,nav>a[aria-current]::before{width:52px;background:var(--accent)}
+  #jump{order:0;margin:22px 0 0;min-height:44px;display:flex;justify-content:space-between;align-items:center}
+  .foot{display:flex;gap:22px;margin-top:auto;padding-top:20px}
+  .foot a:not(.name){text-decoration:underline}
+  .hero{--w:min(41vw,600px)}
+  .hero,.band,body footer{padding-left:max(3.5vw,16px);padding-right:max(3.5vw,16px)}
+}
+
+/* why */
+.why{background:linear-gradient(var(--desk2),var(--band) 110px,var(--band) calc(100% - 160px),var(--page));color:var(--onband)}
+.why h2{font-size:clamp(30px,3.6vw,46px)}
+.sub{font-size:17px;margin-top:10px}
+.why ol{counter-reset:n;margin-top:clamp(20px,3vw,40px)}
+.why li::before{counter-increment:n;content:counter(n);color:var(--accent);font:400 clamp(28px,3vw,40px)/1 var(--head);font-variant-numeric:lining-nums}
+.why li{display:grid;grid-template-columns:clamp(30px,3.4vw,46px) minmax(0,1.35fr) minmax(0,1fr);gap:10px clamp(24px,5vw,72px);align-items:center;padding:clamp(14px,1.5vw,19px) 0;border-top:1px solid #5eead43d}
+.why li:last-child{border-bottom:1px solid #5eead43d}
+.why h3{font-size:clamp(19px,1.9vw,25px)}
+.why :focus-visible{outline-color:var(--onband)}
+
+/* stories */
+.bar{display:flex;flex-wrap:wrap;gap:4px 28px;align-items:center;margin:10px 0 18px}
+[hidden]{display:none!important}
+.bar label{display:inline-flex;gap:12px;align-items:center;min-height:44px;font-weight:600;cursor:pointer}
+.bar input{appearance:none;width:52px;height:30px;border-radius:15px;background:var(--soft);margin:0;cursor:pointer;position:relative;flex:none}
+.bar input::after{content:"";position:absolute;width:22px;height:22px;border-radius:50%;background:var(--page);top:4px;left:4px;transition:left .15s}
+.bar input:checked{background:var(--accent)}.bar input:checked::after{left:26px}
+.body>.link{grid-column:1/-1;justify-self:start}
+.link{background:none;border:0;padding:0;min-height:44px;font:600 16px 'Instrument Sans',system-ui,sans-serif;color:inherit;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+#count{margin-left:auto;color:var(--soft)}
+details{scroll-margin-top:8px;border-top:1px solid var(--line)}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{display:grid;grid-template-columns:72px minmax(0,1fr) 40px;gap:clamp(16px,3vw,40px);align-items:center;padding:13px 0;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary>svg{width:100%;height:auto;transition:transform .2s}
+#work.still summary:hover>svg{transform:rotate(-5deg) scale(1.06)}
+summary h3{font-size:clamp(18px,1.8vw,23px)}
+summary h3{transition:color .15s}
+#work.still summary:hover h3{color:var(--accent)}
+summary::after{content:"+";font:400 30px/1 var(--head);text-align:center;color:var(--accent)}
+[open]>summary::after{content:"\2212"}
+.meta{color:var(--soft);display:block;margin-top:4px;font-size:15px}
+.plain,.honest .bait{display:none}.honest .plain{display:inline}
+.body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px clamp(24px,4vw,56px);padding:4px 40px 40px calc(72px + clamp(16px,3vw,40px))}
+.body p+p{margin-top:12px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.tags span{background:var(--chip);color:var(--accent);font-weight:500;border-radius:20px;padding:2px 11px;font-size:13px}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.pick button{background:none;border:1px solid var(--soft);border-radius:22px;color:var(--ink);font:600 15px 'Instrument Sans',system-ui,sans-serif;min-height:44px;padding:0 17px;cursor:pointer}
+.pick button:hover{background:var(--wall)}
+.pick button[aria-pressed=true]{background:var(--accent);color:var(--page);border-color:var(--accent)}
+summary{transition:opacity .3s}
+@media(hover:hover){#work.still .wrap:has(summary:hover) summary:not(:hover){opacity:.5}}
+.bars{display:grid;gap:16px}
+.bars dt{display:flex;justify-content:space-between;gap:12px;font-weight:600}
+.bars dd{height:14px;background:var(--line);border-radius:4px;margin-top:5px;overflow:hidden}
+.bars i{display:block;height:100%;background:var(--accent)}
+.cap{color:var(--soft);font-size:14px;margin-bottom:14px}
+.big{color:var(--ink);font:400 clamp(30px,3.4vw,42px)/1 var(--head);letter-spacing:-.03em;display:block;margin-bottom:8px;font-variant-numeric:lining-nums}
+.steps li{padding:12px 0;border-top:1px solid var(--line)}
+.steps li:first-child{border:0;padding-top:0}
+.steps b{display:block}
+
+/* game */
+.game{background:linear-gradient(var(--page),var(--wall) 160px,var(--wall) calc(100% - 160px),var(--page))}
+.game .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:28px clamp(24px,5vw,72px);align-items:center}
+.game p{margin-top:16px}
+.game canvas{display:block;width:100%;height:auto;aspect-ratio:8/5;image-rendering:pixelated;border:10px solid #080d1a;border-radius:14px;cursor:crosshair;touch-action:manipulation}
+#say{color:var(--ink);font-weight:600;min-height:3.2em}
+.note{color:var(--soft);font-size:15px}
+.flow{display:grid;gap:10px;text-align:center;font-weight:600}
+.flow>div{display:grid;gap:10px}
+.flow .four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.flow span{background:var(--wall);border-radius:8px;padding:13px 6px}
+.flow .four span{font-size:13px;padding-inline:2px}
+.flow .plan{background:var(--chip);color:var(--accent)}
+.flow svg{display:block;width:100%;height:26px;stroke:var(--ink);stroke-width:2;fill:none}
+.other{display:grid;gap:36px;align-content:start}
+
+/* education and skills */
+.schools{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px clamp(24px,4vw,56px);margin:26px 0 30px}
+.schools article{border-top:2px solid var(--accent);padding-top:16px}
+.schools h3{font-size:clamp(20px,2vw,26px);margin:4px 0 8px}
+.when{color:var(--accent);font-weight:600;font-size:15px}
+.gpa{margin-top:16px}.gpa .big{display:inline;margin-right:10px}
+.sub3{font-size:18px}
+#education .tags span{font-size:14px;padding:5px 14px}
+#skills{padding-top:0}
+.tools{margin-top:22px}
+.tools div{padding:13px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:4px 16px}
+.tools div:first-child{border:0;padding-top:0}
+.tools dt{font-weight:700}
+
+/* contact */
+.end{background:linear-gradient(var(--page),var(--wall) 160px)}
+.end p{max-width:36em;margin:16px 0 26px}
+.mail{font:400 clamp(18px,2.1vw,26px)/1.2 var(--head);font-variant-numeric:lining-nums;overflow-wrap:anywhere;display:inline-block;margin-bottom:24px}
+.row{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
+.row a{font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+footer{background:var(--desk);color:#e2e8f0;padding:22px max(5vw,16px);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:4px 24px;justify-content:space-between}
+
+@media(max-width:999px){nav a{padding-inline:9px}}
+@media(max-width:1250px){
+  .body{grid-template-columns:minmax(0,1fr);padding-right:0}
+  .game .wrap{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:820px){
+  .hero{--w:calc(100vw - 32px)}
+  html{scroll-padding-top:45px}
+  .top{top:-40px}
+  nav{flex-wrap:wrap;gap:0;justify-content:space-between}
+  nav a{min-height:46px;font-size:13px;padding-inline:1px}
+  .scene text{font-size:27px}
+  .cord{display:none}
+  nav .name{flex:1 0 calc(100% - 100px);min-height:40px}
+  nav a:not(.name){order:2}
+  #jump{order:1;min-height:32px;margin:0}kbd{display:none}
+  .stage{padding-top:0;grid-template-columns:minmax(0,1fr);gap:28px}
+  .intro{padding:28px 0 0}
+  .why li{grid-template-columns:34px minmax(0,1fr);gap:8px 14px}
+  .why li p{grid-column:2}
+  summary{grid-template-columns:60px minmax(0,1fr) 24px;gap:14px}
+  .body{padding-left:0}
+  #count{margin-left:0;width:100%}
+  .flow .four{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .flow .fan{display:none}
+  .schools,.tools div{grid-template-columns:minmax(0,1fr)}
+}
+
+/* work experience */
+.total{margin:18px 0 26px}.total .big{color:var(--accent)}
+.jobs{list-style:none;margin:0;padding:0}
+.jobs li{display:grid;grid-template-columns:minmax(0,256px) minmax(0,1fr);gap:8px 28px;padding:22px 0;border-top:1px solid var(--line)}
+.kind{font-size:clamp(20px,2vw,25px);margin:34px 0 14px}
+.total+.kind{margin-top:0}
+.jobs h4{font:400 20px/1.2 var(--head);margin:0}.jobs .org{color:var(--ink);font-weight:600;margin:4px 0 8px}
+.jobs .link{display:inline-block;margin-top:10px}
+#work{padding-top:0;scroll-margin-top:36px}
+.jobs .org span{display:block;color:var(--soft);font-weight:400;font-size:15px;margin-top:2px}
+@media(max-width:820px){.jobs li{grid-template-columns:minmax(0,1fr)}}
+
+/* headline: first sentence always fits on one line */
+.intro{container-type:inline-size}
+.intro h1{font-size:clamp(22px,8.2cqi,40px)}.intro h1 span{white-space:nowrap}
+@media(max-width:820px){.intro h1 .two{white-space:normal}}
+@media(min-width:821px){.intro h1{font-size:clamp(20px,5.75cqi,40px)}.hero{--w:42vw}}
+@media(min-width:1000px){.hero{--w:min(35vw,600px)}}
+@media(min-width:1000px) and (max-width:1200px){.hero{--w:31vw}}
+
+/* smaller menus: the longest-scroll links stay, the rest are still on the page */
+@media(max-width:999px){.wide,nav a[href="#game"],kbd{display:none}}
+@media(max-width:480px){nav a[href="#skills"]{display:none}}
+@media(max-width:379px){nav a[href="#education"]{display:none}}
+
+/* email under the name */
+nav a.addr.addr{min-height:0;padding:0;border:0;font-size:14px;font-weight:400;color:var(--accent)}
+nav a.addr.addr:hover{text-decoration:underline}
+nav a.addr.addr::before{content:none}
+@media(min-width:1000px){nav a.addr.addr{margin-top:4px;min-height:28px}.role{margin-top:4px}}
+@media(min-width:821px) and (max-width:999px){nav{position:relative;gap:2px}nav a:not(.name){padding-inline:6px}nav a.name.name{padding-bottom:18px}nav a.addr.addr{position:absolute;left:0;bottom:7px;font-size:12.5px}}
+@media(max-width:820px){.top{top:-66px}nav a.addr.addr{order:2;flex:0 0 100%;min-height:26px;padding-bottom:4px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.scene a>use,summary>svg,summary,nav a::before,.bar input::after{transition:none!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dfe3ea"/><stop offset=".45" stop-color="#aab2c0"/><stop offset="1" stop-color="#6b7183"/></linearGradient>
+  </defs>
+  <symbol id="rotor" viewBox="0 0 160 160">
+    <path d="M22 160l8-58h12l8 58zM110 160l8-58h12l8 58z" style="fill:var(--case2)"/>
+    <path d="M36 102h6l8 58H36zM124 102h6l8 58h-14z" style="fill:var(--case)"/>
+    <rect x="2" y="70" width="156" height="17" rx="5" fill="url(#steel)"/>
+    <g fill="url(#steel)">
+      <rect x="20" y="52" width="10" height="53" rx="3"/><rect x="43" y="40" width="11" height="77" rx="3"/><rect x="58" y="29" width="11" height="99" rx="3"/><rect x="73" y="18" width="12" height="121" rx="3"/><rect x="89" y="29" width="11" height="99" rx="3"/><rect x="104" y="40" width="11" height="77" rx="3"/><rect x="130" y="52" width="10" height="53" rx="3"/>
+    </g>
+    <circle cx="79" cy="50" r="13" fill="none" stroke="#5eead4" stroke-width="5"/>
+  </symbol>
+  <symbol id="books" viewBox="0 0 160 160">
+    <path d="M8 130h136q8 0 8 15t-8 15H8z" fill="#2f5d86"/><path d="M14 135h132v20H14z" fill="#e6f1f7"/><path d="M8 130h22v30H8z" fill="#254b6e"/>
+    <path d="M20 100h118q8 0 8 15t-8 15H20z" fill="#3f74d1"/><path d="M26 105h114v20H26z" fill="#e6f1f7"/><path d="M20 100h20v30H20z" fill="#2a52a0"/>
+    <path d="M6 72h128q7 0 7 14t-7 14H6z" fill="#45c9b6"/><path d="M12 77h124v18H12z" fill="#e6f1f7"/><path d="M6 72h24v28H6z" fill="#2a9d90"/>
+    <path d="M28 48h100q6 0 6 12t-6 12H28z" fill="#56579c"/><path d="M34 52h95v16H34z" fill="#e6f1f7"/><path d="M28 48h18v24H28z" fill="#40417c"/>
+    <path d="M40 140h100M46 148h94M50 111h84M50 119h88M40 83h92M40 90h94M54 58h72" stroke="#b3cbd8" stroke-width="2"/>
+  </symbol>
+  <symbol id="phone" viewBox="0 0 160 160">
+    <path d="M96 160l30-50 8 5-14 45z" style="fill:var(--case)"/>
+    <rect x="38" y="4" width="82" height="154" rx="14" style="fill:var(--case)"/>
+    <rect x="44" y="11" width="70" height="140" rx="8" fill="#f3f9fc"/>
+    <rect x="68" y="15" width="22" height="5" rx="2.500" fill="#14232e"/>
+    <g fill="#c5dcec"><rect x="50" y="30" width="48" height="21" rx="7"/><rect x="50" y="57" width="38" height="21" rx="7"/><rect x="50" y="111" width="44" height="21" rx="7"/></g>
+    <rect x="58" y="84" width="50" height="21" rx="7" fill="#2f5d86"/>
+    <path d="M57 38h32M57 44h20M57 65h22M57 71h14M57 119h28M57 125h18" stroke="#5f8299" stroke-width="3" stroke-linecap="round"/>
+    <path d="M65 92h34M65 98h22" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="box" viewBox="0 0 160 160">
+    <path d="M6 56h104v104H6z" fill="#7ba9c0"/><path d="M110 56l42-24v102l-42 26z" fill="#4f7d96"/><path d="M6 56l46-24h100l-42 24z" fill="#a9cbdc"/>
+    <path d="M48 56l44-24h18L68 56v34l-7-5-6 5-7-5z" fill="#e3f2fa"/>
+    <rect x="18" y="106" width="56" height="38" rx="2" fill="#f3f9fc"/>
+    <path d="M25 114v14M30 114v14M37 114v14M41 114v14M48 114v14M55 114v14M59 114v14M66 114v14" stroke="#14232e" stroke-width="3"/><path d="M25 136h34" stroke="#14232e" stroke-width="3"/>
+    <path d="M94 150v-20m-6 7l6-8 6 8" fill="none" stroke="#2b5167" stroke-width="4"/>
+  </symbol>
+  <symbol id="film" viewBox="0 0 160 160"><path d="M56 160l8-24h32l8 24z" style="fill:var(--case)"/><rect x="6" y="30" width="148" height="108" rx="12" style="fill:var(--case)"/><rect x="15" y="39" width="130" height="90" rx="5" fill="#8fb9d8"/><path d="M15 104q34-26 66-4t64-12v36q0 5-5 5H20q-5 0-5-5z" fill="#2f5d86"/><circle cx="80" cy="82" r="25" fill="#f3f9fc"/><path d="M73 69l21 13-21 13z" fill="#3f74d1"/></symbol>
+  <symbol id="bot" viewBox="0 0 160 160"><path d="M80 34V14" style="stroke:var(--case)" stroke-width="6"/><circle cx="80" cy="12" r="9" fill="#3f74d1"/><rect x="22" y="34" width="116" height="80" rx="20" fill="#5eead4"/><path d="M112 34h6q20 0 20 20v40q0 20-20 20h-6z" fill="#2a9d90"/><rect x="36" y="50" width="80" height="40" rx="14" fill="#14232e"/><circle cx="58" cy="70" r="9" fill="#f3f9fc"/><circle cx="94" cy="70" r="9" fill="#f3f9fc"/><path d="M62 101h30" stroke="#14232e" stroke-width="5" stroke-linecap="round"/><path d="M40 122h80q14 0 14 14v24H26v-24q0-14 14-14z" fill="#2f5d86"/></symbol>
+  <symbol id="photo" viewBox="0 0 160 160"><path d="M10 34l118-16 18 116-118 18z" fill="#8fa9ba"/><rect x="14" y="26" width="128" height="124" rx="4" fill="#f3f9fc"/><rect x="24" y="36" width="108" height="82" fill="#8fb9d8"/><circle cx="104" cy="58" r="11" fill="#5eead4"/><path d="M24 104l32-34 24 24 16-14 36 32v6H24z" fill="#56579c"/><path d="M36 132h84" stroke="#14232e" stroke-width="5" stroke-dasharray="16 6"/></symbol>
+  <symbol id="door" viewBox="0 0 160 160"><rect x="28" y="6" width="104" height="154" rx="6" style="fill:var(--case)"/><rect x="38" y="16" width="84" height="144" fill="#cfe9fb"/><path d="M38 16l58 14v130H38z" fill="#3f74d1"/><path d="M48 32l36 8v42l-36-3zM48 94l36 1v48H48z" fill="#2a52a0"/><circle cx="88" cy="92" r="5" fill="#5eead4"/></symbol>
+</svg>
+
+<div id="shine" aria-hidden="true"></div>
+<header class="top"><nav class="wrap" aria-label="Main">
+  <a class="name" href="#top">Yuvraj Ahuja</a>
+  <a class="addr" href="mailto:yuvrajahuja6122@gmail.com">yuvrajahuja6122@gmail.com</a>
+  <p class="role">Software Engineer<span>Backends and applied AI that cost less and break less.</span></p>
+  <a href="#why">Why Hire Me?</a>
+  <a href="#experience"><span><span class="wide">Work </span>Experience</span></a>
+  <a href="#work">Stories</a>
+  <a href="#game">Game</a>
+  <a href="#education">Education</a>
+  <a href="#skills">Skills</a>
+  <a href="#contact">Contact</a>
+  <button id="jump" type="button" aria-haspopup="dialog">Search <kbd>⌘K</kbd></button>
+  <div class="foot"><a href="mailto:yuvrajahuja6122@gmail.com">Email</a><a href="https://www.linkedin.com/in/yuvraj-ahuja-16b74727b/">LinkedIn</a></div>
+</nav></header>
+<div class="hero" id="top">
+  <div class="wrap">
+    <div class="stage">
+      <div class="intro">
+        <h1><span>The bill dropped 75%???</span> <br><span class="two">Customers love the new feature???</span> <br>Who did it?</h1>
+        <p>I did. I'm Yuvraj, and I build backends and applied AI that cost less to run. I have a fresh master's from Carnegie Mellon. Everything on this desk is a job I've had, so pick one up. The lamp works too.</p>
+        <a class="btn" href="#why">Give Me 7 Reasons</a>
+      </div>
+      <svg class="scene" viewBox="0 0 720 620" role="group" aria-label="A desk by a window overlooking a bridge at night. Objects on the desk link to past jobs.">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky1)"/><stop offset=".75" style="stop-color:var(--sky2)"/></linearGradient>
+          <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--lamp)"/><stop offset="1" style="stop-color:var(--lamp);stop-opacity:0"/></linearGradient>
+          <clipPath id="pane"><rect x="232" y="32" width="456" height="318"/></clipPath>
+        </defs>
+        <!-- window -->
+        <rect x="218" y="18" width="484" height="346" rx="6" style="fill:var(--frame)"/>
+        <g clip-path="url(#pane)">
+          <rect x="232" y="32" width="456" height="318" fill="url(#sky)"/>
+          <circle cx="520" cy="96" r="27" style="fill:var(--lamp)"/>
+          <path d="M232 222c60-46 110-40 160-14s90-50 160-34 90 20 136 2v120H232z" style="fill:var(--hill1)"/>
+          <path d="M232 252c50-24 90-26 140-6s120-26 190-12 90 6 126-6v60H232z" style="fill:var(--hill2)"/>
+          <rect x="232" y="278" width="456" height="80" style="fill:var(--water)"/>
+          <path d="M320 304h70M420 318h110M560 300h60M260 330h60M590 332h70" stroke="#5eead4" stroke-width="4" stroke-linecap="round" opacity=".65"/>
+          <!-- bridge -->
+          <path d="M318 262h26v40h-26zM574 262h26v40h-26z" fill="#6d84a0"/>
+          <path d="M335 262h9v40h-9zM591 262h9v40h-9z" fill="#50667f"/>
+          <g fill="none" stroke="#45c9b6">
+            <path d="M232 190Q290 236 331 134Q459 336 587 134Q628 236 688 190" stroke-width="6"/>
+            <path d="M262 206v44M290 194v56M362 178v72M388 204v46M414 221v29M440 231v19M478 231v19M504 221v29M530 204v46M556 178v72M628 194v56M656 206v44" stroke-width="3"/>
+          </g>
+          <path d="M324 126h14v140h-14zM580 126h14v140h-14z" fill="#5eead4"/><path d="M333 126h5v140h-5zM589 126h5v140h-5z" fill="#2a9d90"/>
+          <path d="M232 246h456v10H232z" fill="#5eead4"/><path d="M232 256h456v7H232z" fill="#2a9d90"/>
+        </g>
+        <path d="M455 32h10v318h-10z" style="fill:var(--frame)"/>
+        <path d="M204 350h512v17H204z" style="fill:var(--frame)"/><path d="M204 367h512v7H204z" fill="#14232e" opacity=".18"/>
+        <!-- lamp: click to switch it on or off -->
+        <g id="lamp" role="button" tabindex="0" aria-label="Lamp: switch the light on or off">
+        <path d="M46 150L-30 500H270L194 150z" fill="url(#beam)" pointer-events="none" style="opacity:var(--glow)"/>
+        <path class="cord" d="M120 -900V-90" style="stroke:var(--case)" stroke-width="4"/><path d="M120 -90V92" style="stroke:var(--case)" stroke-width="4"/>
+        <ellipse cx="120" cy="151" rx="74" ry="10" style="fill:var(--lamp)"/>
+        <path d="M46 151C50 108 84 90 120 90s70 18 74 61z" fill="#3f74d1"/><path d="M134 91c34 5 57 24 60 60h-28c-1-26-12-47-32-60z" fill="#2a52a0"/></g>
+        <!-- desk shadows -->
+        <g fill="#14232e" opacity=".28"><ellipse cx="103" cy="532" rx="80" ry="9"/><ellipse cx="282" cy="532" rx="82" ry="9"/><ellipse cx="454" cy="532" rx="58" ry="9"/><ellipse cx="628" cy="530" rx="84" ry="9"/></g>
+        <a href="#siemens" aria-label="Turbine rotor: Omterra, Siemens Energy"><use href="#rotor" x="18" y="372" width="160" height="160"/><text x="98" y="574">Turbines</text></a>
+        <a href="#bank" aria-label="Ledgers: Deutsche Bank"><use href="#books" x="196" y="372" width="160" height="160"/><text x="276" y="574">Banking</text></a>
+        <a href="#rupicard" aria-label="Phone: RupiCard"><use href="#phone" x="370" y="372" width="160" height="160"/><text x="450" y="574">Fintech</text></a>
+        <a href="#amazon" aria-label="Parcel: Amazon"><use href="#box" x="544" y="372" width="160" height="160"/><text x="622" y="574">Parcels</text></a>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<main>
+<section class="why band" id="why"><div class="wrap">
+  <h2>Why Hire Me?</h2>
+  <ol>
+    <li><h3>I'm a hard worker</h3><p>I put in the long hours, even when nobody else does. If it needs to get done, I stay until it's done.</p></li>
+    <li><h3>Your cloud bill won't like me</h3><p>I cut storage costs by 66% at Deutsche Bank. At RupiCard I took 75% off the daily cost of one service and 80% off another.</p></li>
+    <li><h3>I work side by side with the people who'll use it</h3><p>At Siemens Energy I worked in regular sessions with the inspection engineers to turn how technicians check turbines into software.</p></li>
+    <li><h3>I fix the bug everyone has learned to live with</h3><p>At Amazon, one kept leaving over 1,000 packages a day stuck in transit. I found it and fixed it.</p></li>
+    <li><h3>I care about getting it right</h3><p>I test for the mistakes that matter most. For turbine scans, that meant scoring my models hardest on the defects they missed.</p></li>
+    <li><h3>I leave systems faster than I found them</h3><p>Parsing time down 95%, video generation time cut in half, API latency down 30% on average.</p></li>
+    <li><h3>Parcels, banking, turbines: your thing next?</h3><p>Four teams in four different fields, with real results to show from each one.</p></li>
+  </ol>
+</div></section>
+
+<section class="band" id="experience"><div class="wrap">
+  <h2>Work Experience</h2>
+  <p class="total"><span class="big">1 Year Full-Time</span>plus an internship at Amazon and a capstone with Siemens Energy.</p>
+  <h3 class="kind">Capstone Project</h3>
+  <ol class="jobs">
+    <li><p class="when">August to December 2026</p><div><h4>Forward Deployed AI Engineer</h4><p class="org">Omterra, Siemens Energy<span>Pittsburgh, Pennsylvania</span></p><p>Built an AI platform with Siemens inspection engineers that finds and ranks possible defects in turbine rotor scans.</p><a class="link" href="#siemens">Read the Story</a></div></li>
+  </ol>
+  <h3 class="kind">Full-Time</h3>
+  <ol class="jobs">
+    <li><p class="when">March to August 2025</p><div><h4>Technology Analyst</h4><p class="org">Deutsche Bank<span>Pune, India</span></p><p>Cut storage costs by 66%, made REST APIs 20% faster and ended the production failures in the bank's NAV app.</p><a class="link" href="#bank">Read the Story</a></div></li>
+    <li><p class="when">September 2024 to February 2025</p><div><h4>Software Development Engineer (Backend)</h4><p class="org">RupiCard<span>Bangalore, India</span></p><p>Took 75% off the daily cost of the AI video service and 80% off SMS parsing. Lowered API latency by 30% on average.</p><a class="link" href="#rupicard">Read the Story</a></div></li>
+  </ol>
+  <h3 class="kind">Internship</h3>
+  <ol class="jobs">
+    <li><p class="when">July to December 2023</p><div><h4>Software Development Engineer Intern</h4><p class="org">Amazon<span>Gurugram, India</span></p><p>Fixed a recurring bug that held up over 1,000 packages a day, and helped move the processing of 100,000+ daily packages to a newer AWS service.</p><a class="link" href="#amazon">Read the Story</a></div></li>
+  </ol>
+</div></section>
+
+<section class="band still" id="work"><div class="wrap">
+  <h2>Stories From My Work</h2>
+  <div class="pick" role="group" aria-label="Filter stories by topic"><button type="button" data-f="" aria-pressed="true">All 8</button><button type="button" data-f="backend" aria-pressed="false">Backend</button><button type="button" data-f="ai" aria-pressed="false">AI</button><button type="button" data-f="cloud" aria-pressed="false">Cloud</button><button type="button" data-f="project" aria-pressed="false">Projects</button></div>
+  <div class="bar"><label for="honest"><input type="checkbox" id="honest">Show Honest Headlines</label><button class="link" id="all" type="button">Open All</button><span id="count" aria-live="polite"></span></div>
+  <details data-t="backend cloud" id="bank" open>
+    <summary><svg viewBox="0 0 160 160" aria-hidden="true"><use href="#books"/></svg><div><h3><span class="bait">I made 66% of a bank's storage bill disappear. Legally.</span><span class="plain">Moved Deutsche Bank's NAV storage from HDFS to S3.</span></h3><span class="meta">Deutsche Bank, Technology Analyst, March to August 2025</span><div class="tags"><span>Amazon S3</span><span>HDFS</span><span>Data Migration</span><span>SQL</span><span>REST APIs</span><span>Microservices</span><span>Authentication</span><span>SSO</span><span>Cost Optimization</span></div></div></summary>
+    <div class="body"><div><p>The trick was moving house. The app that handles net asset value kept its data on HDFS clusters, so I moved it to S3, which also made it sturdier and easier to grow.</p><p>I moved sign-in for several microservices from Web SSO to CIDP, which made their APIs 20% faster. And I ended the app's production failures by fixing broken SQL queries and models that had drifted from the database schema.</p></div><div><p class="cap">What was left after I was done, compared with before.</p><dl class="bars" data-b="Storage Cost:34"></dl></div></div>
+  </details>
+  <details data-t="backend cloud" id="amazon">
+    <summary><svg viewBox="0 0 160 160" aria-hidden="true"><use href="#box"/></svg><div><h3><span class="bait">1,000 packages a day got stuck. Don't blame the truck.</span><span class="plain">Fixed a recurring Sev3 bug and moved package handling to a new service.</span></h3><span class="meta">Amazon, Software Development Engineer Intern, July to December 2023</span><div class="tags"><span>AWS</span><span>Cloud Migration</span><span>Legacy Modernization</span><span>Distributed Systems</span><span>Production Debugging</span><span>Incident Response</span></div></div></summary>
+    <div class="body"><div><p>It was the software. A recurring Sev3 issue left over 1,000 packages a day stuck in transit, so I tracked down the bugs and fixed them.</p><p>My other project there was much wider. When any package goes off plan, something has to notice and deal with it. I moved that handling out of a legacy service and into its newer replacement, as part of Amazon's Move to AWS program.</p></div><div><p><span class="big">100,000+</span>Packages a day go through the service from that second project. The 1,000 stuck ones were a separate bug.</p></div></div>
+  </details>
+  <details data-t="ai" id="siemens">
+    <summary><svg viewBox="0 0 160 160" aria-hidden="true"><use href="#rotor"/></svg><div><h3><span class="bait">This AI goes looking for what the human eye might miss.</span><span class="plain">Built an AI platform that finds defects in turbine rotor scans.</span></h3><span class="meta">Omterra, Siemens Energy, Forward Deployed AI Engineer (Capstone), August to December 2026</span><div class="tags"><span>PyTorch</span><span>scikit-learn</span><span>Deep Learning</span><span>Anomaly Detection</span><span>Signal Processing</span><span>Model Evaluation</span><span>Data Pipelines</span><span>Deployment Planning</span></div></div></summary>
+    <div class="body"><div><p>Technicians check turbine rotors for hidden defects by reading ultrasonic scans by hand, across hundreds of files. I worked with their engineers to build a platform that finds, classifies and ranks the suspicious spots for them.</p><p>Think you could do it by eye? <a href="#game">Try the game</a>.</p></div><div><ol class="steps"><li><b>Read the Raw Scans</b>Phased-array ultrasonic data, straight from the Olympus/Evident hardware.</li><li><b>Train the Models</b>Deep learning on the waveforms with PyTorch and scikit-learn.</li><li><b>Check Against the Experts</b>Precision and recall on held-out scans labeled by technicians, with missed defects weighted heavily.</li><li><b>Hand It Over</b>I owned the data pipeline and the deployment plan for the operations teams.</li></ol></div></div>
+  </details>
+  <details data-t="backend" id="rupicard">
+    <summary><svg viewBox="0 0 160 160" aria-hidden="true"><use href="#phone"/></svg><div><h3><span class="bait">It does the same job in 5% of the time. The secret is older than me.</span><span class="plain">Cut SMS parsing time by 95% at RupiCard.</span></h3><span class="meta">RupiCard, Software Development Engineer (Backend), September 2024 to February 2025</span><div class="tags"><span>Python</span><span>Regular Expressions</span><span>Data Structures</span><span>Algorithms</span><span>Performance Tuning</span><span>API Optimization</span><span>Automated Reporting</span></div></div></summary>
+    <div class="body"><div><p>The secret is regular expressions, plus picking the right data structures. This service reads bank texts to work out what someone spent. I reorganized it around Python's pattern matching.</p><p>I also fixed the bugs that were slowing down the APIs, and set up daily metric reports by email for the people making decisions.</p></div><div><p class="cap">What was left after I was done, compared with before.</p><dl class="bars" data-b="Text Parsing Time:5,Text Parsing Daily Cost:20,Average API Latency:70"></dl></div></div>
+  </details>
+  <details data-t="ai cloud" id="video">
+    <summary><svg viewBox="0 0 160 160" aria-hidden="true"><use href="#film"/></svg><div><h3><span class="bait">I moved one AI service and 75% of its daily cost vanished.</span><span class="plain">Moved RupiCard's AI video service to Cloud Run.</span></h3><span class="meta">RupiCard, Software Development Engineer (Backend), September 2024 to February 2025</span><div class="tags"><span>Google Cloud</span><span>Cloud Run</span><span>Compute Engine</span><span>Vertex AI</span><span>Text-to-Speech</span><span>CI/CD</span><span>Auto-Scaling</span><span>Cost Optimization</span></div></div></summary>
+    <div class="body"><div><p>It lived on Compute Engine. I moved it to Cloud Run with auto-scaling and CI/CD.</p><p>Then I tightened its Vertex AI text-to-speech calls. Videos now took half as long to make.</p></div><div><p class="cap">What was left after I was done, compared with before.</p><dl class="bars" data-b="Video Daily Cost:25,Video Generation Time:50"></dl></div></div>
+  </details>
+  <details data-t="ai project" id="sentinel">
+    <summary><svg viewBox="0 0 160 160" aria-hidden="true"><use href="#bot"/></svg><div><h3><span class="bait">5 AI agents walk into your GitHub repo. It gets awkward.</span><span class="plain">Code Sentinel: multi-agent code quality analysis.</span></h3><span class="meta">Project, Built on Spring Boot</span><div class="tags"><span>Java</span><span>Spring Boot</span><span>LLM Agents</span><span>Multi-Agent Systems</span><span>Code Analysis</span><span>Security Scanning</span><span>GitHub</span></div></div></summary>
+    <div class="body"><div><p>Four agents go looking for trouble: complexity, security, testing and duplicate code. A fifth, backed by an LLM, turns what they find into a list of what to fix first.</p></div><div><div class="flow" role="img" aria-label="A GitHub repository goes to four agents, for complexity, security, testing and duplicates. Their findings go to a planning agent, which writes a prioritized fix list.">
+        <span>GitHub Repository</span>
+        <svg class="fan" viewBox="0 0 400 26" preserveAspectRatio="none"><path vector-effect="non-scaling-stroke" d="M200 0v13M50 26V13H350V26M150 13v13M250 13v13"/></svg>
+        <div class="four"><span>Complexity</span><span>Security</span><span>Testing</span><span>Duplicates</span></div>
+        <svg class="fan" viewBox="0 0 400 26" preserveAspectRatio="none"><path vector-effect="non-scaling-stroke" d="M200 26V13M50 0V13H350V0M150 13V0M250 13V0"/></svg>
+        <span class="plan">Planning Agent: What to Fix First</span>
+      </div></div></div>
+  </details>
+  <details data-t="cloud project" id="imageops">
+    <summary><svg viewBox="0 0 160 160" aria-hidden="true"><use href="#photo"/></svg><div><h3><span class="bait">This app reads your photos. Relax, just the text.</span><span class="plain">ImageOps: a serverless image processor.</span></h3><span class="meta">Project</span><div class="tags"><span>Serverless</span><span>OCR</span><span>Image Processing</span><span>Text Extraction</span><span>Cloud Computing</span></div></div></summary>
+    <div class="body"><div><p>It pulls the words out of pictures using optical character recognition. It also crops, rotates, resizes and adds special effects, all without a server to look after.</p></div><div><p><span class="big">90%</span>Accuracy in text extraction and image editing.</p></div></div>
+  </details>
+  <details data-t="ai project" id="gateway">
+    <summary><svg viewBox="0 0 160 160" aria-hidden="true"><use href="#door"/></svg><div><h3><span class="bait">Give an AI agent 500 tools and watch what happens.</span><span class="plain">Next up: a gateway for MCP tool servers.</span></h3><span class="meta">On the Drawing Board, December 2026</span><div class="tags"><span>MCP</span><span>OAuth</span><span>Go</span><span>Python</span><span>LLM Tooling</span><span>System Design</span><span>Access Control</span><span>Audit Logging</span></div></div></summary>
+    <div class="body"><div><p>Tool descriptions eat up its prompt, and it can start picking the wrong one. I'm designing one front door for many tool servers that helps an agent find the right tool, checks permissions and records every call.</p><p>The design is written and the code comes next. No numbers yet, so no clickbait about them either.</p></div><div><p><span class="big">60%</span>Fewer tokens spent on tool descriptions. That's the target, with 500 tools behind the door.</p></div></div>
+  </details>
+</div></section>
+
+<section class="game band" id="game"><div class="wrap">
+  <div><h2>Can you spot the defect in this scan?</h2>
+    <p>Find the one faint arch, shaped like a frown, and tap it. Flat lines and smiles are decoys. You get 3 guesses per scan, and each of the 3 scans is harder than the last.</p>
+    <p id="say" aria-live="polite">Scan 1 of 3</p>
+    <div class="row"><button class="btn" id="next" type="button">Show Me</button></div>
+    <p class="note">These scans are made up for the game, not real inspection data.</p></div>
+  <canvas id="scan" width="320" height="200" role="img" aria-label="A made-up ultrasonic scan with one hidden defect"></canvas>
+</div></section>
+
+<section class="band" id="education"><div class="wrap">
+  <h2>Education</h2>
+  <div class="schools">
+    <article><p class="when">December 2026</p><h3>Carnegie Mellon University</h3><p>Master of Software Engineering, Scalable Systems</p><p class="gpa"><span class="big">3.93</span>GPA out of 4.0</p></article>
+    <article><p class="when">May 2024</p><h3>BITS Pilani</h3><p>Bachelor of Engineering (Hons.), Computer Science</p></article>
+  </div>
+  <h3 class="sub3">Coursework</h3>
+  <div class="tags"><span>LLM Systems</span><span>Introduction to Data Science</span><span>Cloud Computing</span><span>DevOps</span><span>API Design</span><span>Software Architecture</span></div>
+</div></section>
+
+<section class="band" id="skills"><div class="wrap">
+  <h2>Toolbox</h2>
+  <dl class="tools">
+      <div><dt>Languages</dt><dd>Java, Python, JavaScript, TypeScript, SQL, C, C++</dd></div>
+      <div><dt>Backend</dt><dd>Spring Boot, Node.js, Flask, Apache Kafka</dd></div>
+      <div><dt>Machine Learning</dt><dd>PyTorch, scikit-learn, Vertex AI</dd></div>
+      <div><dt>Cloud and Ops</dt><dd>AWS, Google Cloud, Docker, Kubernetes, Git</dd></div>
+      <div><dt>Databases</dt><dd>PostgreSQL, MySQL, MS SQL Server, DynamoDB, Firestore</dd></div>
+    </dl>
+</div></section>
+</main>
+
+<section class="end band" id="contact"><div class="wrap">
+  <h2>One email could fix your slowest service.</h2>
+  <p>Okay, it might take more than one. Tell me what's slow, costly or broken. I'm looking for software, backend, AI and forward deployed engineering roles, anywhere in the US.</p>
+  <a class="mail" href="mailto:yuvrajahuja6122@gmail.com">yuvrajahuja6122@gmail.com</a>
+  <div class="row"><button class="btn" id="copy" type="button" aria-live="polite">Copy Email</button><a href="https://www.linkedin.com/in/yuvraj-ahuja-16b74727b/">LinkedIn</a></div>
+</div></section>
+<footer><div class="wrap"><span>Yuvraj Ahuja</span><a href="#top">Back to the Desk</a></div></footer>
+
+<dialog id="find" aria-label="Jump to a section or story"><input id="q" type="text" placeholder="Where to? Try Python, Amazon or contact" autocomplete="off" aria-label="Search this site"><div id="hits"></div></dialog>
+
+<script>
+{
+  // Before/after bars: data-b="Label:percent left,..."
+  document.querySelectorAll('.bars').forEach(el=>{
+    el.innerHTML=el.dataset.b.split(',').map(s=>{const [name,left]=s.split(':');
+      return `<div><dt><span>${name}</span><span>${left}%</span></dt><dd><i style="width:${left}%"></i></dd></div>`}).join('');
+  });
+  const $=id=>document.getElementById(id),root=document.documentElement;
+
+  // Lamp: on and off
+  const lamp=()=>{root.dataset.lamp=root.dataset.lamp==='off'?'on':'off'};
+  $('lamp').addEventListener('click',lamp);
+  $('lamp').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();lamp()}});
+
+  // Gliding scroll. Wheel and trackpad ease towards where they point; jumps ease in and out.
+  // Touch, keyboard and the scrollbar stay native, and reduced motion turns all of it off.
+  const calm=matchMedia('(prefers-reduced-motion:reduce)');
+  let pos=0,goal=0,trip=null,frame=0,then=0;
+  const limit=y=>Math.max(0,Math.min(y,root.scrollHeight-innerHeight)),put=y=>{pos=limit(y);scrollTo({top:y,behavior:'instant'})};
+  const stop=()=>{cancelAnimationFrame(frame);frame=0;trip=null};
+  const step=now=>{const dt=Math.max(0,Math.min(now-then,50));then=now;
+    if(Math.abs(scrollY-pos)>3){stop();return}
+    if(trip){const t=Math.max(0,Math.min((now-trip.at)/trip.ms,1)),e=t<.5?4*t**3:1-(2-2*t)**3/2;put(trip.from+(goal-trip.from)*e);if(t===1){stop();return}}
+    else{put(pos+(goal-pos)*(1-Math.exp(-dt/130)));if(Math.abs(goal-pos)<.5){put(goal);stop();return}}
+    frame=requestAnimationFrame(step)};
+  const start=()=>{if(!frame){pos=scrollY;then=performance.now();frame=requestAnimationFrame(step)}};
+  const glide=y=>{stop();goal=limit(y);if(calm.matches){put(goal);return}
+    const far=Math.abs(goal-scrollY);if(far<2)return;trip={from:scrollY,at:performance.now(),ms:Math.min(1300,550+far*.25)};start()};
+  const glideTo=el=>glide(el.getBoundingClientRect().top+scrollY-(parseFloat(getComputedStyle(root).scrollPaddingTop)||0)-(parseFloat(getComputedStyle(el).scrollMarginTop)||0));
+  addEventListener('wheel',e=>{if(calm.matches||e.ctrlKey||e.metaKey||e.shiftKey||Math.abs(e.deltaX)>Math.abs(e.deltaY)||document.querySelector('dialog[open]'))return;
+    e.preventDefault();const by=e.deltaY*(e.deltaMode===1?18:e.deltaMode===2?innerHeight:1);
+    if(trip)stop();goal=limit((frame?goal:scrollY)+by);start()},{passive:false});
+  addEventListener('keydown',stop);addEventListener('pointerdown',stop);addEventListener('touchstart',stop,{passive:true});
+  document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;
+    const el=document.querySelector(a.getAttribute('href'));if(!el)return;e.preventDefault();
+    try{history.replaceState(null,'',a.getAttribute('href'))}catch{}
+    if(!el.matches('details'))el.tabIndex=-1;(el.querySelector(':scope>summary')||el).focus({preventScroll:true});glideTo(el)});
+
+  // Soft glow that follows the mouse
+  const shine=$('shine').style;
+  addEventListener('pointermove',e=>{if(e.pointerType==='mouse')shine.transform=`translate(${e.clientX}px,${e.clientY}px)`},{passive:true});
+
+  // Stories: count what's been opened, swap headlines, open from links
+  const all=[...document.querySelectorAll('details')],seen=new Set();
+  const tally=()=>{all.forEach(d=>d.open&&seen.add(d.id));
+    $('count').textContent=seen.size<all.length?`${seen.size} of ${all.length} stories opened`:`All ${all.length} opened. It worked on you.`;
+    $('all').textContent=all.every(d=>d.open)?'Close All':'Open All'};
+  all.forEach(d=>d.addEventListener('toggle',tally));tally();
+  $('all').addEventListener('click',()=>{const o=!all.every(d=>d.open);all.forEach(d=>d.open=o)});
+  $('honest').addEventListener('change',e=>$('work').classList.toggle('honest',e.target.checked));
+  all.forEach((d,i)=>{const n=all[i+1],a=document.createElement(n?'button':'a');a.className='link';
+    if(n){a.type='button';a.textContent='Next Story';a.onclick=()=>{const t=all.slice(i+1).find(x=>!x.hidden);d.open=false;if(t)go(t);else glideTo($('game'))}}
+    else{a.href='#game';a.textContent='Now Try the Game';a.style.lineHeight='44px'}
+    d.querySelector('.body').append(a)});
+  const picks=[...document.querySelectorAll('.pick button')];
+  const filter=f=>{picks.forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===f));all.forEach(d=>d.hidden=!!f&&!d.dataset.t.split(' ').includes(f))};
+  picks.forEach(b=>b.addEventListener('click',()=>filter(b.dataset.f)));
+  const openStory=h=>{const d=all.find(d=>'#'+d.id===h);if(d){if(d.hidden)filter('');d.open=true}};
+  const go=d=>{openStory('#'+d.id);glideTo(d);d.querySelector('summary').focus({preventScroll:true})};
+  document.querySelectorAll('.scene a,.jobs a').forEach(a=>a.addEventListener('click',()=>openStory(a.getAttribute('href'))));
+  openStory(location.hash);
+
+  // Menu: mark the section on screen
+  const links=[...document.querySelectorAll('nav a[href^="#"]')],marks=links.map(l=>document.querySelector(l.hash));
+  let current,queued=false,rest;
+  const spy=()=>{queued=false;const line=innerHeight*.35;let i=0;marks.forEach((m,k)=>{if(m.getBoundingClientRect().top<line)i=k});
+    if(innerHeight+scrollY>=root.scrollHeight-4)i=links.length-1;
+    if(links[i]===current)return;current?.removeAttribute('aria-current');current=links[i];current.setAttribute('aria-current','true')};
+  const later=()=>{if(!queued){queued=true;requestAnimationFrame(spy)}},still=$('work').classList;
+  addEventListener('scroll',()=>{later();if(!rest)still.remove('still');clearTimeout(rest);rest=setTimeout(()=>{rest=0;still.add('still')},140)},{passive:true});
+  addEventListener('resize',later);spy();
+
+  // Quick jump: Search button, Cmd/Ctrl+K or /
+  const box=$('find'),q=$('q'),hits=$('hits');let sel=0,found2=[];
+  const places=[...links.map(l=>({name:l===links[0]?'Top of the Page':l.textContent,sub:'Section',run:()=>glideTo(document.querySelector(l.hash))})),
+    ...all.map(d=>({name:d.querySelector('.bait').textContent,sub:d.querySelector('.meta').textContent,more:d.textContent,run:()=>go(d)})),
+    {name:'Turn the Lamp On or Off',sub:'Just for Fun',run:()=>{glide(0);lamp()}}];
+  const mark=()=>[...hits.querySelectorAll('button')].forEach((b,i)=>{b.setAttribute('aria-selected',i===sel);if(i===sel)b.scrollIntoView({block:'nearest',behavior:'instant'})});
+  const choose=i=>{const x=found2[i];if(!x)return;box.close();x.run()};
+  const list=()=>{const t=q.value.trim().toLowerCase();sel=0;found2=places.filter(x=>(x.name+' '+x.sub+' '+(x.more||'')).toLowerCase().includes(t));
+    hits.replaceChildren(...found2.map((x,i)=>{const b=document.createElement('button'),m=document.createElement('span');b.type='button';b.tabIndex=-1;b.textContent=x.name;m.textContent=x.sub;b.append(m);b.onclick=()=>choose(i);b.onpointermove=()=>{if(sel!==i){sel=i;mark()}};return b}));
+    if(!found2.length){const e=document.createElement('p');e.textContent='Nothing by that name. Try a company or a tool.';hits.append(e)}mark()};
+  const ask=()=>{if(box.open)return;q.value='';list();box.showModal();q.focus()};
+  $('jump').addEventListener('click',ask);q.addEventListener('input',list);
+  if(!/Mac|iPhone|iPad/.test(navigator.platform))document.querySelector('kbd').textContent='Ctrl K';
+  box.addEventListener('click',e=>{if(e.target===box)box.close()});
+  q.addEventListener('keydown',e=>{const n=found2.length;if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(n){sel=(sel+(e.key==='ArrowDown'?1:n-1))%n;mark()}}else if(e.key==='Enter'){e.preventDefault();choose(sel)}});
+  addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'||e.key==='/'&&!box.open){e.preventDefault();ask()}});
+
+  // Game: find the arc in a noisy scan
+  const cv=$('scan'),cx=cv.getContext('2d'),W=320,H=200;
+  let round=0,left=3,got=0,found=false,spot,fakes=[];
+  const mix=v=>{v=Math.max(0,Math.min(1,v));const c=[[12,19,36],[36,66,102],[58,190,178],[222,252,246]],i=Math.min(2,Math.floor(v*3)),f=v*3-i;return c[i].map((n,k)=>n+(c[i+1][k]-n)*f)};
+  const far=(x,y,list,d)=>list.every(o=>Math.hypot(o.x-x,o.y-y)>d);
+  const place=list=>{let x,y,n=0;do{x=30+Math.random()*260;y=48+Math.random()*100}while(!far(x,y,list,36)&&++n<200);return{x,y}};
+  // One echo: bend>0 is the defect (arch), bend<0 a smile, 0 a flat or tilted line
+  const echo=(o,x,y)=>{const dx=x-o.x;if(Math.abs(dx)>=o.w)return 0;const d=y-(o.y+o.bend*dx*dx/20+o.tilt*dx);return o.amp*Math.exp(-(d**2)/4)*(1-Math.abs(dx)/(o.w*1.35))};
+  const status=()=>`Scan ${round+1} of 3. ${left} ${left===1?'guess':'guesses'} left.`;
+  const scan=()=>{found=false;left=3;const amp=[.34,.27,.21][round];
+    spot={...place([]),w:13,bend:1,tilt:0,amp};fakes=[];
+    for(let i=0;i<[4,6,8][round];i++)fakes.push({...place([spot,...fakes]),w:10+Math.random()*5,bend:i%2?-1:0,tilt:i%2?0:(Math.random()-.5)*.5,amp:amp*(.85+Math.random()*.35)});
+    const im=cx.createImageData(W,H),all=[spot,...fakes];
+    const smudge=Array.from({length:10},()=>({x:Math.random()*W,y:45+Math.random()*110,r:5+Math.random()*10}));
+    for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+      let v=.08+Math.random()*.3;
+      v+=Math.exp(-((y-22)**2)/18)*.8+Math.exp(-((y-178)**2)/22)*.7;
+      for(const m of smudge)v+=.12*Math.exp(-((x-m.x)**2+(y-m.y)**2)/(m.r**2));
+      for(const o of all)v+=echo(o,x,y);
+      const c=mix(v),i=(y*W+x)*4;im.data[i]=c[0];im.data[i+1]=c[1];im.data[i+2]=c[2];im.data[i+3]=255}
+    cx.putImageData(im,0,0);$('say').textContent=status();$('next').textContent='Show Me'};
+  const reveal=msg=>{found=true;cx.strokeStyle='#fff';cx.lineWidth=2;cx.beginPath();cx.arc(spot.x,spot.y+3,18,0,7);cx.stroke();
+    const last=round===2;
+    $('say').textContent=msg+(last?` You found ${got} of 3. Now picture hundreds of these files. That's why I trained a model.`:'');
+    $('next').textContent=last?'Play Again':'Next Scan'};
+  cv.addEventListener('click',e=>{if(found)return;const b=cv.getBoundingClientRect(),e2=10,
+      x=(e.clientX-b.left-e2)/(b.width-2*e2)*W,y=(e.clientY-b.top-e2)/(b.height-2*e2)*H;
+    if(Math.hypot(x-spot.x,y-spot.y-3)<16){got++;reveal('Got it.');return}
+    left--;cx.strokeStyle='#fff';cx.lineWidth=2;cx.beginPath();cx.moveTo(x-4,y-4);cx.lineTo(x+4,y+4);cx.moveTo(x+4,y-4);cx.lineTo(x-4,y+4);cx.stroke();
+    if(!left){reveal('Out of guesses. It was here.');return}
+    $('say').textContent=(far(x,y,fakes,15)?'Nothing there. ':'That was a decoy. ')+status()});
+  $('next').addEventListener('click',()=>{if(!found){reveal('There it is.');return}
+    if(round===2){round=0;got=0}else round++;scan()});
+  scan();
+
+  const btn=$('copy');
+  btn.addEventListener('click',async()=>{
+    try{await navigator.clipboard.writeText('yuvrajahuja6122@gmail.com');btn.textContent='Copied'}
+    catch{btn.textContent='Select it above to copy'}
+    setTimeout(()=>btn.textContent='Copy Email',2000);
+  });
+}
+</script>
+</body>
+</html>
